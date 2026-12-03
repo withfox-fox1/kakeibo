@@ -1,7 +1,7 @@
 {
   "name": "家計簿アプリ",
   "short_name": "家計簿",
-  "start_url": "./?go=1",
+  "start_url": "./?from=home",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
