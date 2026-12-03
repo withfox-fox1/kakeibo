@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家計簿</title>
+<meta name="apple-mobile-web-app-title" content="家計簿">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<script>
+  // ホーム画面のアイコン用の入口ページ。?go=1 で開かれたら家計簿アプリ本体へ移動する。
+  // 初めて開いたときは URL を ?go=1 に書き換えておき、その URL がホーム画面に登録されるようにする。
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbywQ1_zsTzk3bMv-MSHkYnvKODsY7u6m36DS8aaiYIvYlVzxwozNOawRzeg9kn17QcVVg/exec';
+  if (/[?&]go=1(&|$)/.test(location.search)) {
+    location.replace(APP_URL);
+  } else if (history.replaceState) {
+    history.replaceState(null, '', location.pathname + '?go=1');
+  }
+</script>
+<style>
+  body { margin: 0; background: #fff; color: #222; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; line-height: 1.7; }
+  main { max-width: 420px; margin: 0 auto; padding: 40px 24px; text-align: center; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 22px; margin: 16px 0 8px; }
+  ol { text-align: left; padding-left: 1.4em; margin: 24px 0; }
+  a.btn { display: inline-block; background: #1a73e8; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+  p.note { font-size: 13px; color: #666; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>家計簿アプリ</h1>
+  <p>ホーム画面に追加すると、このアイコンから開けます。</p>
+  <ol>
+    <li>Safari 下の共有ボタン（□↑）を押す</li>
+    <li>「ホーム画面に追加」を選ぶ</li>
+    <li>名前を確認して「追加」</li>
+  </ol>
+  <a class="btn" id="open" href="#">アプリを開く</a>
+  <p class="note">ホーム画面のアイコンから開くと、自動でアプリに移動します。</p>
+</main>
+<script>document.getElementById('open').href = APP_URL;</script>
+</body>
+</html>
