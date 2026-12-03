@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家計簿</title>
 <meta name="apple-mobile-web-app-title" content="家計簿">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <script>
-  // ホーム画面のアイコン用の入口ページ。?go=1 で開かれたら家計簿アプリ本体へ移動する。
-  // 初めて開いたときは URL を ?go=1 に書き換えておき、その URL がホーム画面に登録されるようにする。
+  // ホーム画面のアイコン用の入口ページ。Safari で普通に開いたときは移動しない（ホーム画面への追加でアイコンを読ませるため）。
+  // ホーム画面から起動したとき（manifest の start_url の ?go=1、または iOS の standalone 表示）だけ家計簿アプリ本体へ移動する。
   var APP_URL = 'https://script.google.com/macros/s/AKfycbywQ1_zsTzk3bMv-MSHkYnvKODsY7u6m36DS8aaiYIvYlVzxwozNOawRzeg9kn17QcVVg/exec';
-  if (/[?&]go=1(&|$)/.test(location.search)) {
+  if (navigator.standalone === true || /[?&]go=1(&|$)/.test(location.search)) {
     location.replace(APP_URL);
-  } else if (history.replaceState) {
-    history.replaceState(null, '', location.pathname + '?go=1');
   }
 </script>
 <style>
@@ -30,7 +30,7 @@
 </head>
 <body>
 <main>
-  <img src="apple-touch-icon.png" alt="">
+  <img src="apple-touch-icon-v2.png" alt="">
   <h1>家計簿アプリ</h1>
   <p>ホーム画面に追加すると、このアイコンから開けます。</p>
   <ol>
